@@ -1,0 +1,19 @@
+[Unit]
+Description=CyberSentinel bounded Linux metrics and security event collector
+
+[Service]
+Type=oneshot
+User=root
+Group=cybersentinel-read
+UMask=0027
+ExecStart=/usr/bin/python3 /opt/cybersentinel-agent/collect.py
+TimeoutStartSec=25
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateNetwork=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+ReadWritePaths=/var/lib/cybersentinel-agent

@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="CyberSentinel Security Monitoring Platform"
+    />
+
+    <title>CyberSentinel | Security Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css" />
+    <script src="/js/script.js" defer></script>
+    <script src="/js/websites.js" defer></script>
+    <script src="/js/ssl.js" defer></script>
+    <script src="/js/security.js" defer></script>
+    <script src="/js/server-monitoring.js" defer></script>
+    <script src="/js/operations.js" defer></script>
+    <script src="/js/reports.js" defer></script>
+  </head>
+
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">CS</div>
+        <div>
+          <h2>CyberSentinel</h2>
+          <p>Security Platform</p>
+        </div>
+      </div>
+
+      <p class="nav-heading">WORKSPACE</p>
+
+      <nav aria-label="Main navigation">
+        <a href="/" class="nav-item active" aria-current="page">
+          ◈ &nbsp; Overview
+        </a>
+
+        <a href="#website-monitoring" class="nav-item">
+    ◎ &nbsp; Website Monitoring
+</a>
+        <a href="#ssl-monitoring" class="nav-item">
+    ◇ &nbsp; SSL Security
+</a>
+        <a href="#security-analysis" class="nav-item">⬡ &nbsp; Security Analysis</a>
+        <a href="#server-monitoring" class="nav-item">▤ &nbsp; Server Monitoring</a>
+
+        <p class="nav-heading">MANAGEMENT</p>
+
+        <a href="#security-logs" class="nav-item">▧ &nbsp; Security Logs</a>
+        <a class="nav-item" href="#alerts">⚠ &nbsp; Alerts</a>
+        <a class="nav-item" href="#incidents">◉ &nbsp; Incidents</a>
+        <a class="nav-item" href="#reports">▥ &nbsp; Reports</a>
+        <span class="nav-item disabled">⚙ &nbsp; Settings</span>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="dot"></span>
+        CyberSentinel v1.0
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SECURITY OPERATIONS CENTER</p>
+          <h1>Security Overview</h1>
+        </div>
+
+        <div id="connection-status" class="connection-status" role="status">
+          Connecting...
+        </div>
+
+        <button id="logout-btn" type="button">Logout</button>
+      </header>
+
+      <section class="welcome">
+        <div>
+          <p class="eyebrow">CYBERSENTINEL DASHBOARD</p>
+          <h2>Monitor. Detect. Protect.</h2>
+          <p>
+            Monitor your infrastructure and manage security events from a
+            centralized platform.
+          </p>
+        </div>
+
+        <button id="refresh-btn" type="button">↻ Refresh status</button>
+      </section>
+
+      <section class="metrics" aria-label="Monitoring metrics">
+        <article class="metric-card">
+          <div class="metric-icon blue">◎</div>
+          <p>Monitored Websites</p>
+          <h2 id="website-count">—</h2>
+          <small>Registered websites</small>
+        </article>
+
+        <article class="metric-card">
+    <div class="metric-icon green">✓</div>
+    <p>Online Websites</p>
+    <h2 id="online-count">—</h2>
+    <small>Latest successful checks</small>
+</article>
+
+        <article class="metric-card">
+          <div class="metric-icon yellow">⚠</div>
+          <p>Active Alerts</p>
+          <h2 id="active-alert-count">—</h2>
+          <small>Unresolved conditions</small>
+        </article>
+
+        <article class="metric-card">
+          <div class="metric-icon red">!</div>
+          <p>Critical Incidents</p>
+          <h2 id="critical-incident-count">—</h2>
+          <small>Open or investigating</small>
+        </article>
+      </section>
+
+      <section class="dashboard-grid">
+        <article class="panel">
+          <h2>System Health</h2>
+          <p class="subtitle">Application service availability</p>
+
+          <div class="health-row">
+            <span>Node.js Backend</span>
+            <span id="backend-status" class="pending"> Checking... </span>
+          </div>
+
+          <div class="health-row">
+            <span>SQLite Database</span>
+            <span id="database-status" class="pending"> Checking... </span>
+          </div>
+
+          <div class="health-row">
+    <span>Monitoring Engine</span>
+    <span id="monitoring-engine-status" class="pending">
+        Checking...
+    </span>
+</div>
+
+          <div class="health-row">
+            <span>Notification Service</span>
+            <span class="online">In-app only</span>
+          </div>
+
+          <div class="health-row">
+            <span>Server Uptime</span>
+            <span id="server-uptime">—</span>
+          </div>
+        </article>
+
+        <article class="panel">
+          <h2>Recent Activity</h2>
+          <p class="subtitle">Live application status</p>
+
+          <div class="activity">
+            <span class="activity-icon">◈</span>
+
+            <div>
+              <h3 id="activity-title">Connecting to backend</h3>
+
+              <p id="activity-message">Checking application availability.</p>
+
+              <small id="last-checked">Not checked yet</small>
+            </div>
+          </div>
+
+          <div class="empty-state">
+            Monitoring events will appear here after the monitoring module is
+            configured.
+          </div>
+        </article>
+      </section>
+
+      
+<section class="panel" id="website-monitoring">
+
+    <h2>Website Monitoring</h2>
+
+    <p class="subtitle">
+        Manage your authorized websites
+    </p>
+
+    <form id="website-form"
+          class="website-form"
+          method="post"
+          action="/api/websites">
+
+        <div class="form-group">
+            <label for="website-name">Website name</label>
+
+            <input type="text"
+                   id="website-name"
+                   name="name"
+                   placeholder="My website"
+                   maxlength="100"
+                   required>
+        </div>
+
+        <div class="form-group">
+            <label for="website-url">Website URL</label>
+
+            <input type="url"
+                   id="website-url"
+                   name="url"
+                   placeholder="https://example.com"
+                   maxlength="2048"
+                   required>
+        </div>
+
+        <label class="authorization-check">
+            <input type="checkbox"
+                   id="website-authorized"
+                   required>
+
+            I own this website or have permission to monitor it.
+        </label>
+
+        <button type="submit" id="add-website-btn">
+            + Add website
+        </button>
+
+    </form>
+
+    <p id="website-message" role="status"></p>
+
+    
+<div class="table-wrapper">
+
+    <table>
+        <thead>
+            <tr>
+                <th>Website</th>
+                <th>Status</th>
+                <th>Response Time</th>
+                <th>SSL Status</th>
+                <th>Last Checked</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="website-list">
+            <tr>
+                <td colspan="6" class="empty-state">
+                    Loading websites...
+                </td>
+            </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+
+</section>
+
+
+<!-- Monitoring Statistics -->
+<section class="panel" id="monitoring-statistics">
+
+    <h2>Monitoring Statistics</h2>
+
+    <p class="subtitle">
+        Website availability over the last 30 days
+    </p>
+
+    <div class="monitoring-stats-grid">
+
+        <article class="metric-card">
+            <div class="metric-icon green">✓</div>
+            <p>Website Uptime</p>
+            <h2 id="uptime-percentage">—</h2>
+            <small>Successful check percentage</small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-icon blue">◷</div>
+            <p>Average Response</p>
+            <h2 id="average-response">—</h2>
+            <small>Successful checks only</small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-icon blue">◎</div>
+            <p>Total Checks</p>
+            <h2 id="total-checks">—</h2>
+            <small>Recorded monitoring checks</small>
+        </article>
+
+        <article class="metric-card">
+            <div class="metric-icon red">!</div>
+            <p>Failed Checks</p>
+            <h2 id="failed-checks">—</h2>
+            <small>Unsuccessful monitoring checks</small>
+        </article>
+
+    </div>
+
+    <p id="monitoring-data-message" role="status"></p>
+
+</section>
+
+<!-- Monitoring History -->
+<section class="panel" id="monitoring-history">
+
+    <h2>Monitoring History</h2>
+
+    <p class="subtitle">
+        Latest 50 checks — refreshed every 30 seconds
+    </p>
+
+    <div class="table-wrapper">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Website</th>
+                    <th>Status</th>
+                    <th>HTTP Status</th>
+                    <th>Response Time</th>
+                    <th>Checked At</th>
+                </tr>
+            </thead>
+
+            <tbody id="monitoring-history-list">
+                <tr>
+                    <td colspan="5" class="empty-state">
+                        Loading monitoring history...
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+    </div>
+
+</section>
+
+
+<!-- SSL Security Monitoring -->
+<section class="panel" id="ssl-monitoring">
+
+    <div class="panel-header">
+        <div>
+            <h2>SSL Security Monitoring</h2>
+
+            <p>
+                Monitor certificate validity,
+                trust and expiration dates.
+            </p>
+        </div>
+    </div>
+
+    <!-- SSL Statistics -->
+    <div class="ssl-stats-grid">
+
+        <div class="metric-card">
+            <h3>Total Websites</h3>
+            <div class="metric-value"
+                 id="ssl-total-websites">—</div>
+            <p>Registered websites</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Valid Certificates</h3>
+            <div class="metric-value ssl-valid"
+                 id="ssl-valid-count">—</div>
+            <p>More than 30 days remaining</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Expiring Soon</h3>
+            <div class="metric-value ssl-expiring"
+                 id="ssl-expiring-count">—</div>
+            <p>8–30 days remaining</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Critical Certificates</h3>
+            <div class="metric-value ssl-critical"
+                 id="ssl-critical-count">—</div>
+            <p>7 days or fewer remaining</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Expired Certificates</h3>
+            <div class="metric-value ssl-expired"
+                 id="ssl-expired-count">—</div>
+            <p>Certificate validity ended</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Invalid Certificates</h3>
+            <div class="metric-value ssl-invalid"
+                 id="ssl-invalid-count">—</div>
+            <p>Certificate validation failed</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>HTTPS Unavailable</h3>
+            <div class="metric-value ssl-unavailable"
+                 id="ssl-unavailable-count">—</div>
+            <p>TLS connection unsuccessful</p>
+        </div>
+
+        <div class="metric-card">
+            <h3>Pending Checks</h3>
+            <div class="metric-value ssl-pending"
+                 id="ssl-pending-count">—</div>
+            <p>Certificates not checked yet</p>
+        </div>
+
+    </div>
+
+    <!-- SSL Certificate Information -->
+    <div class="ssl-details-header">
+
+        <h3>Certificate Details</h3>
+
+        <p>
+            Automatic checks every 24 hours.
+            Manual checks are also available.
+        </p>
+
+    </div>
+
+    <!-- SSL Monitoring Table -->
+    <div class="table-wrapper ssl-table-wrapper">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Website</th>
+                    <th>SSL Status</th>
+                    <th>Issuer</th>
+                    <th>Valid From</th>
+                    <th>Expiration Date</th>
+                    <th>Days Remaining</th>
+                    <th>Certificate Trust</th>
+                    <th>Last Checked</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="ssl-certificate-list">
+
+                <tr>
+                    <td colspan="9"
+                        class="empty-state">
+                        Loading SSL certificate information...
+                    </td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <!-- SSL Check Messages -->
+    <p id="ssl-message"
+       class="ssl-message"
+       role="status"
+       aria-live="polite">
+    </p>
+
+</section>
+<!-- End SSL Security Monitoring -->
+
+
+      <section class="panel" id="security-analysis">
+        <div class="panel-header"><div><h2>Website Security Analysis</h2><p>Selected HTTP security header checks — not a vulnerability scan.</p></div></div>
+        <p class="security-note">Daily analysis of the registered URL (HEAD request, no redirects). Scores reflect six baseline controls, not overall website security.</p>
+        <div id="security-results">Loading security analysis...</div>
+        <p id="security-message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel" id="server-monitoring">
+        <div class="panel-header"><div><h2>Oracle Cloud Server Monitoring</h2><p>Latest Linux host snapshot — refreshes every 30 seconds.</p></div></div>
+        <div class="host-grid">
+          <article class="metric-card"><p>CPU utilization</p><h2 id="host-cpu">—</h2><progress id="host-cpu-bar" max="100" value="0" aria-label="CPU utilization"></progress><small>Short sample</small></article>
+          <article class="metric-card"><p>Memory utilization</p><h2 id="host-memory">—</h2><progress id="host-memory-bar" max="100" value="0" aria-label="Memory utilization"></progress><small id="host-memory-detail">—</small></article>
+          <article class="metric-card"><p>Root disk utilization</p><h2 id="host-disk">—</h2><progress id="host-disk-bar" max="100" value="0" aria-label="Root disk utilization"></progress><small id="host-disk-detail">—</small></article>
+          <article class="metric-card"><p>Server uptime</p><h2 id="host-uptime">—</h2><small>Linux boot uptime</small></article>
+        </div>
+        <p id="host-message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel" id="security-logs">
+        <div class="panel-header"><div><h2>Security Logs</h2><p>Bounded samples from the last 24 hours, not complete audit totals.</p></div></div>
+        <div class="host-grid log-grid">
+          <article class="metric-card"><p>Failed SSH authentication</p><h2 id="log-ssh_failed">—</h2></article>
+          <article class="metric-card"><p>Invalid SSH users</p><h2 id="log-ssh_invalid_user">—</h2></article>
+          <article class="metric-card"><p>Successful SSH authentication</p><h2 id="log-ssh_accepted">—</h2></article>
+          <article class="metric-card"><p>HTTP 4xx responses</p><h2 id="log-http_4xx">—</h2></article>
+          <article class="metric-card"><p>HTTP 5xx responses</p><h2 id="log-http_5xx">—</h2></article>
+        </div>
+        <p id="log-source-message" role="status"></p>
+        <p class="security-note">Latest 50 sampled events. Counts may overlap for SSH events; HTTP errors are not proof of an attack. No raw log text, usernames, request paths or IP addresses are collected.</p>
+        <div class="table-wrapper"><table><thead><tr><th>Time</th><th>Source</th><th>Event</th><th>HTTP status</th></tr></thead><tbody id="host-event-list"><tr><td colspan="4">Waiting for snapshot...</td></tr></tbody></table></div>
+      </section>
+      <section class="panel" id="alerts">
+        <h2>Alerts</h2><p class="subtitle">Automatic threshold alerts after monitoring cycles. Latest 100, active first. Reading an alert does not resolve the condition.</p>
+        <div class="table-wrapper"><table class="ops-table"><thead><tr><th>Severity</th><th>Message</th><th>Condition</th><th>Created</th><th>Last observed</th><th>Actions</th></tr></thead><tbody id="ops-alerts"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+      </section>
+      <section class="panel" id="incidents">
+        <h2>Incident Management</h2><p class="subtitle">Create incidents manually or from an alert. Latest 100, unresolved first.</p>
+        <form id="incident-form" class="ops-form">
+          <label>Incident title<input id="incident-title" maxlength="200" required placeholder="Describe the issue"></label>
+          <label>Severity<select id="incident-severity"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="critical">Critical</option></select></label>
+          <button class="ops-button" type="submit">Create incident</button>
+        </form>
+        <div class="table-wrapper"><table class="ops-table"><thead><tr><th>Incident</th><th>Severity</th><th>Status</th><th>Created</th><th>Linked alert</th><th>Update status</th></tr></thead><tbody id="ops-incidents"><tr><td colspan="6">Loading...</td></tr></tbody></table></div>
+        <p id="ops-message" role="status" aria-live="polite"></p>
+      </section>
+      <section class="panel" id="reports">
+        <h2>Reports and Analytics</h2>
+        <p class="subtitle">30 UTC calendar days including today. Availability is based on recorded checks, not continuous observation. Today is incomplete.</p>
+        <div class="report-actions"><button type="button" class="ops-button" id="report-refresh">Refresh report</button><a class="ops-button" href="/api/reports/download.csv" download>Download CSV</a><a class="ops-button" href="/api/reports/download.json" download>Download JSON</a></div>
+        <p id="report-message" role="status" aria-live="polite">Loading report...</p>
+        <div id="report-summary" class="report-grid"></div>
+        <h3>Daily availability trend</h3><p class="subtitle">Days without checks are shown as no data, not 0% uptime.</p>
+        <div id="report-trend" class="report-trend" aria-label="Daily availability by UTC date"></div>
+        <div class="table-wrapper"><table><thead><tr><th>UTC date</th><th>Checks</th><th>Online</th><th>Offline</th><th>Availability</th><th>Average response</th></tr></thead><tbody id="report-days"></tbody></table></div>
+        <h3>Latest website security results</h3><p class="subtitle">Latest saved results; timestamps indicate freshness.</p>
+        <div class="table-wrapper"><table><thead><tr><th>Website</th><th>Availability / checked</th><th>SSL / checked</th><th>Header score / checked</th></tr></thead><tbody id="report-websites"></tbody></table></div>
+        <h3>Alerts and incidents</h3><p class="subtitle">Counts across retained records, not just the 30-day window.</p><div class="report-grid" id="report-operations"></div>
+        <h3>Host telemetry</h3><p id="report-host"></p><div class="report-grid" id="report-host-metrics"></div>
+      </section>
+      <footer>
+        CyberSentinel — Security Monitoring Platform
+        <span>Version 1.0.0</span>
+      </footer>
+    </main>
+  </body>
+</html>

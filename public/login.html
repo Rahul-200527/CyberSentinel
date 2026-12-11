@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CyberSentinel | Secure Login</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/auth.css">
+
+    <script src="/js/auth.js" defer></script>
+</head>
+
+<body class="auth-page">
+
+    <main class="auth-card">
+
+        <div class="auth-brand">
+            <div class="auth-logo">CS</div>
+            <h2>CyberSentinel</h2>
+            <p>SECURITY OPERATIONS CENTER</p>
+        </div>
+
+        <div class="auth-heading">
+            <h1 id="auth-title">Welcome back</h1>
+
+            <p id="auth-description">
+                Sign in to your security workspace.
+            </p>
+        </div>
+
+        <form id="auth-form"
+              method="post"
+              action="/api/auth/login">
+
+            <label for="email">Email address</label>
+
+            <input type="email"
+                   id="email"
+                   name="email"
+                   placeholder="Enter your email"
+                   autocomplete="email"
+                   maxlength="254"
+                   required>
+
+            <label for="password">Password</label>
+
+            <input type="password"
+                   id="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   autocomplete="current-password"
+                   maxlength="128"
+                   required>
+
+            <div id="confirm-section" hidden>
+
+                <label for="confirm-password">
+                    Confirm password
+                </label>
+
+                <input type="password"
+                       id="confirm-password"
+                       autocomplete="new-password"
+                       maxlength="128">
+
+                <small>Use at least 15 characters.</small>
+
+            </div>
+
+            <button type="submit" id="submit-btn">
+                Sign in securely
+            </button>
+
+            <p id="auth-message"
+               role="status"
+               aria-live="polite"></p>
+
+        </form>
+
+        <div class="auth-switch">
+            <span id="switch-text">
+                Don't have an account?
+            </span>
+
+            <button type="button" id="switch-btn">
+                Create account
+            </button>
+        </div>
+
+        <div class="auth-footer">
+            ◈ Protected account access
+        </div>
+
+    </main>
+
+</body>
+</html>

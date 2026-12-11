@@ -1,0 +1,7 @@
+# Phase 13 — Reports and analytics
+
+Apply after Phase 11–12. Stop the local Node server, back up the source, and extract the update into the project root. Keep the existing `.env`, database and collector. No new dependencies or schema migration (version 5). Run `npm test` and `npm audit`, then `npm run dev`. Open Reports in the sidebar. Refresh, download CSV and JSON, and confirm all previous modules still work.
+
+Reports use 30 UTC calendar dates including today (partial day), not a rolling 720-hour window. They aggregate retained observations for currently registered websites, so deleted sites and purged checks are absent. Availability is successful recorded checks divided by total recorded checks, not continuous uptime. Average response uses successful checks with a measured response time. Days with no observations are null. Latest security scores and statuses are saved observations, with check timestamps. Alert and incident counts cover all retained records, not the selected 30-day window. The owner-only host summary contains bounded 24-hour sampled counts, source availability and snapshot age; no raw log events or credentials. Reports are generated on demand; refresh when needed. The CSV is a normalized section/item/metric/value table, with spreadsheet formula prefixes neutralized. JSON preserves structured report data. Treat downloaded reports as private.
+
+No claim of comprehensive vulnerability scanning or a historical host resource time series. Live browser and full Express tests are required on the target laptop.
