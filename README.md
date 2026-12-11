@@ -79,3 +79,35 @@ The application uses salted scrypt password hashes, hashed session tokens, HttpO
 - Host snapshots are point-in-time measurements. Log summaries are bounded samples, not complete audit totals; invalid SSH users are not proof of compromise.
 - Alerts are in-app; no email or SMS delivery is implemented.
 - Monitor only authorized destinations. Keep private configuration, database, snapshots, reports, SSH keys and credentials out of version control.
+
+
+---
+
+## Project Screenshots
+
+### 1. Security Overview
+![Security Overview](screenshots/dashboard.png)
+
+### 2. Website Monitoring
+![Website Monitoring](screenshots/website-monitoring.png)
+
+### 3. SSL Security
+![SSL Security](screenshots/ssl-security.png)
+
+### 4. Security Header Analysis
+![Security Analysis](screenshots/security-analysis.png)
+
+### 5. Oracle Cloud Server Monitoring
+![Server Monitoring](screenshots/server-monitoring.png)
+
+### 6. Security Log Analysis
+![Security Logs](screenshots/security-logs.png)
+
+### 7. Automated Security Alerts
+![Alerts](screenshots/alerts.png)
+
+### 8. Incident Management
+![Incident Management](screenshots/incidents.png)
+
+### 9. Reports and Analytics
+![Reports](screenshots/reports.png)
